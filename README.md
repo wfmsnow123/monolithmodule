@@ -17,6 +17,7 @@ Módulos para a mesa de Monolith (Foundry 13, dnd5e 5.2).
 | **Monolith: QoL Mods** (`monolith-qol`) | Autocompletar propriedades, Escopo das configurações, Visão do Mestre e Rolagens do Mestre, cada um com liga/desliga e janela de opções. Substitui Autocomplete Inline Properties, DF Settings Clarity, GM Vision e Hide GM Rolls. | `https://raw.githubusercontent.com/wfmsnow123/monolithmodule/main/monolith-qol/module.json` |
 | **Monolith: Itens & Miscelânea** (`monolith-itens`) | Comidas e pratos do livro, comidas e bebidas de Polésia, roupas com CA e armaduras do dnd5e, importados em pastas, e 20 cardápios no Jornal. | `https://raw.githubusercontent.com/wfmsnow123/monolithmodule/main/monolith-itens/module.json` |
 | **Monolith: Player** (`monolith-player`) | Música do YouTube para a mesa, sincronizada e sem a tela do vídeo: tocar, pausar, parar e playlists salvas por link, sem chave de API. Substitui o YouTube Player. | `https://raw.githubusercontent.com/wfmsnow123/monolithmodule/main/monolith-player/module.json` |
+| **Monolith: Creatures & Monsters** (`monolith-criaturas`) | Trocar o nome da ficha leva o nome novo para o token, os tokens nas cenas, as habilidades, os efeitos e o texto da ficha. Publicado na conta wesfmom. | `https://raw.githubusercontent.com/wesfmom/monolithmodule/main/monolith-criaturas/module.json` |
 
 O Monolith: Calendário substitui o Calendaria; não ative os dois juntos. Créditos e notas para os autores originais em [monolith-calendario/README-MONOLITH.md](monolith-calendario/README-MONOLITH.md).
 

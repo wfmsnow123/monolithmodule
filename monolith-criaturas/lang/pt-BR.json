@@ -1,0 +1,49 @@
+{
+  "MONOLITH_CRIATURAS": {
+    "cfg": {
+      "modo": {
+        "nome": "Ao renomear uma ficha",
+        "dica": "O que fazer quando o nome da ficha muda: abrir a janela com o que foi achado, trocar direto em todo lugar marcado, ou não fazer nada (o botão no cabeçalho da ficha continua funcionando).",
+        "perguntar": "Mostrar o que foi achado e perguntar",
+        "direto": "Trocar direto, sem perguntar",
+        "desligado": "Não fazer nada"
+      },
+      "ignorarCaixa": {
+        "nome": "Ajustar maiúsculas e minúsculas",
+        "dica": "Troca também \"goblin\" e \"GOBLIN\" quando a ficha se chamava \"Goblin\". O nome novo entra como foi digitado; só o texto todo em maiúsculas continua em maiúsculas."
+      },
+      "lugar": {
+        "token": { "nome": "Trocar no token da ficha", "dica": "O nome do token protótipo." },
+        "cenas": { "nome": "Trocar nos tokens das cenas", "dica": "Os tokens desta ficha já colocados nas cenas (\"Goblin 2\" vira \"Grak 2\")." },
+        "habilidades": { "nome": "Trocar nas habilidades", "dica": "Nome, descrição e atividades das habilidades, ataques, magias e itens da ficha." },
+        "efeitos": { "nome": "Trocar nos efeitos", "dica": "Nome e descrição dos efeitos da ficha e das habilidades." },
+        "ficha": { "nome": "Trocar no texto da ficha", "dica": "Biografia e os outros textos da própria ficha." }
+      }
+    },
+    "lugar": {
+      "token": "Token da ficha",
+      "cenas": "Tokens nas cenas",
+      "habilidades": "Habilidades e itens",
+      "efeitos": "Efeitos",
+      "ficha": "Texto da ficha"
+    },
+    "janela": {
+      "titulo": "Trocar nome: {nome}",
+      "botao": "Trocar nome em toda a ficha",
+      "texto": "Procura o nome antigo no token, nas habilidades, nos efeitos e no texto da ficha, e troca pelo novo. Só a palavra inteira é trocada.",
+      "textoAuto": "A ficha mudou de nome. O nome antigo aparece nestes lugares; quer trocar por ele também?",
+      "de": "De",
+      "para": "Para",
+      "onde": "Onde trocar",
+      "ignorarCaixa": "Ajustar maiúsculas e minúsculas (goblin, GOBLIN)",
+      "trocar": "Trocar",
+      "soFicha": "Só o nome da ficha",
+      "cancelar": "Cancelar"
+    },
+    "aviso": {
+      "nomes": "Preencha o nome antigo e o novo, diferentes.",
+      "nada": "Não achei \"{antigo}\" em nenhum dos lugares marcados."
+    },
+    "feito": "\"{antigo}\" virou \"{novo}\": {habilidades} habilidade(s), {tokens} token(s), {efeitos} efeito(s) e {ficha} trecho(s) da ficha."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "monolith-criaturas",
+  "title": "Monolith: Creatures & Monsters",
+  "description": "Ferramentas para fichas de criaturas e monstros. Trocar o nome de uma ficha leva o nome novo para o token, os tokens nas cenas, as habilidades, os efeitos e o texto da ficha, com uma janela que mostra o que foi achado antes de trocar.",
+  "version": "0.1.0",
+  "authors": [{ "name": "snowxd" }],
+  "compatibility": { "minimum": "13", "verified": "13.351" },
+  "relationships": {
+    "systems": [{ "id": "dnd5e", "type": "system", "compatibility": {} }]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/monolith-ui.css", "styles/criaturas.css"],
+  "languages": [
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" },
+    { "lang": "en", "name": "English", "path": "lang/pt-BR.json" }
+  ],
+  "url": "https://github.com/wesfmom/monolithmodule",
+  "manifest": "https://raw.githubusercontent.com/wesfmom/monolithmodule/main/monolith-criaturas/module.json",
+  "download": "https://github.com/wesfmom/monolithmodule/releases/download/monolith-criaturas-v0.1.0/monolith-criaturas.zip"
+}
