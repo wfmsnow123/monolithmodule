@@ -13,13 +13,14 @@ export function pesoCarregado(actor) {
   const unidade = game.settings.get("dnd5e", "metricWeightUnits") ? "metric" : "imperial";
   const base = CONFIG.DND5E.encumbrance.baseUnits?.[actor.type] ?? CONFIG.DND5E.encumbrance.baseUnits.default;
   let peso = 0;
+  let somaItens = 0;
   for (const item of actor.items) {
     if (item.container) continue;
     const w = item.system.totalWeightIn?.(base[unidade]) ?? 0;
+    somaItens += w;
     peso += w * (item.system.equipped ? fEq : fNe);
   }
   // Moedas: a diferença entre o total do dnd5e e a soma dos itens sem multiplicador.
-  const somaItens = actor.items.filter((i) => !i.container).reduce((s, i) => s + (i.system.totalWeightIn?.(base[unidade]) ?? 0), 0);
   peso += Math.max(0, (enc?.value ?? 0) - somaItens);
   return Math.round(peso * 10) / 10;
 }
@@ -34,15 +35,15 @@ function fatorTamanho(actor) {
   return cfg?.capacityMultiplier ?? cfg?.token ?? 1;
 }
 
+/** Conversão das libras da regra para a unidade de peso do mundo. */
+export function fatorPesoMundo() {
+  return game.settings.get("dnd5e", "metricWeightUnits") ? 0.5 : 1;
+}
+
 /** Limite de uma faixa na unidade de peso do mundo. */
 export function limite(actor, faixa) {
   const str = actor.system.abilities?.str?.value ?? 10;
-  const metricMundo = game.settings.get("dnd5e", "metricWeightUnits");
-  const unidadeRegra = game.settings.get(ID, "unidadeRegra");
-  let conv = 1;
-  if (unidadeRegra === "lb" && metricMundo) conv = 0.5;
-  if (unidadeRegra === "kg" && !metricMundo) conv = 2;
-  return Math.round(Number(faixa.multiplicador) * str * fatorTamanho(actor) * conv * 10) / 10;
+  return Math.round(Number(faixa.multiplicador) * str * fatorTamanho(actor) * fatorPesoMundo() * 10) / 10;
 }
 
 /** Faixa mais alta cujo limite foi ultrapassado (ou null). */

@@ -1,4 +1,4 @@
-import { ID, registrarConfiguracoes, definirRecalculo } from "./regras.mjs";
+import { ID, faixasPadrao, registrarConfiguracoes, definirRecalculo } from "./regras.mjs";
 import { atualizarAtor, registrarDesvantagemDeAtaque, faixaAtual, pesoCarregado, limite } from "./carga.mjs";
 import { EditorFaixas } from "./editor.mjs";
 
@@ -48,8 +48,33 @@ async function limparDuplicadas() {
   console.warn(`${ID} | ${apagar.length} configuração(ões) duplicada(s) removida(s); mantido o valor mais recente.`);
 }
 
+async function migrarUnidadeRegra() {
+  const avisos = [];
+  const antigos = game.settings.storage.get("world").filter((s) => s.key === `${ID}.unidadeRegra`);
+  if (antigos.length) {
+    await foundry.documents.Setting.deleteDocuments(antigos.map((doc) => doc.id));
+    avisos.push("A configuração antiga de unidade foi removida. Os multiplicadores agora são sempre em libras, convertidas automaticamente para quilos em mundos métricos.");
+  }
+  const faixasSalvas = game.settings.get(ID, "faixas");
+  if (Array.isArray(faixasSalvas)) {
+    for (const padrao of faixasPadrao().filter((f) => f.id === "sobrecarregado" || f.id === "severamente")) {
+      if (faixasSalvas.some((f) => f?.id === padrao.id && Number(f.multiplicador) !== padrao.multiplicador)) {
+        avisos.push(`A faixa ${padrao.nome} tem um multiplicador diferente de ${padrao.multiplicador}, o valor da regra de Monolith. Revise a faixa no editor.`);
+      }
+    }
+  }
+  if (avisos.length) await ChatMessage.create({
+    speaker: { alias: "Monolith: Encumbrance" },
+    content: avisos.map((aviso) => `<p>${aviso}</p>`).join(""),
+    whisper: [game.user.id]
+  });
+}
+
 Hooks.once("ready", async () => {
-  if (game.users.activeGM?.isSelf) await limparDuplicadas().catch((err) => console.error(`${ID} |`, err));
+  if (game.users.activeGM?.isSelf) {
+    await limparDuplicadas().catch((err) => console.error(`${ID} |`, err));
+    await migrarUnidadeRegra().catch((err) => console.error(`${ID} |`, err));
+  }
   game.modules.get(ID).api = { faixaAtual, pesoCarregado, limite, atualizarAtor, recalcularTodos, abrirEditor: () => new EditorFaixas().render(true) };
   if (game.user.isGM && game.settings.get("dnd5e", "encumbrance") !== "none") {
     const ok = await foundry.applications.api.DialogV2.confirm({ classes: ["mono"], window: { title: "Monolith: Encumbrance" },

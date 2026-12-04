@@ -8,7 +8,7 @@ export const ROTULO_HAB = { str: "FOR", dex: "DES", con: "CON", int: "INT", wis:
  * @property {string} id
  * @property {string} nome
  * @property {boolean} ativa
- * @property {number} multiplicador   Limite = multiplicador x Força (x tamanho), na unidade de "unidadeRegra".
+ * @property {number} multiplicador   Libras por ponto de Força, antes do ajuste por tamanho.
  * @property {string} img
  * @property {"nenhum"|"reduzir"|"multiplicar"|"definir"} deslocamentoModo
  * @property {number} deslocamentoValor   Na unidade de distância do mundo (pés ou metros).
@@ -61,13 +61,6 @@ export function faixasPadrao() {
 
 export function registrarConfiguracoes(EditorClass) {
   game.settings.register(ID, "faixas", { scope: "world", config: false, type: Array, default: faixasPadrao() });
-  game.settings.register(ID, "unidadeRegra", {
-    name: "Unidade dos multiplicadores",
-    hint: "Em que unidade os multiplicadores das faixas foram escritos. 'Libras' segue o livro (5 x Força); com pesos em quilos no mundo, o limite vira metade em kg.",
-    scope: "world", config: true, type: String, default: "lb",
-    choices: { lb: "Libras (regra do livro)", kg: "Quilos (5 x Força = 5 kg por ponto)" },
-    onChange: () => recalcularTodos()
-  });
   game.settings.register(ID, "pesoEquipado", {
     name: "Peso de itens equipados (x)",
     hint: "Multiplicador do peso de armas, armaduras e itens equipados. 1 = peso normal.",

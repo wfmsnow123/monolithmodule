@@ -1,7 +1,16 @@
 import { ID, ABILIDADES, ROTULO_HAB, faixasPadrao, recalcularTodos } from "./regras.mjs";
+import { fatorPesoMundo } from "./carga.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const esc = (v) => foundry.utils.escapeHTML(String(v ?? ""));
+const formatarPeso = new Intl.NumberFormat("pt-BR");
+
+function conversaoPeso(multiplicador, fator) {
+  if (multiplicador == null || multiplicador === "" || !Number.isFinite(Number(multiplicador))) return "";
+  const peso = formatarPeso.format(Number(multiplicador) * fator);
+  const unidade = fator === 1 ? "lb" : "kg";
+  return `= ${peso} ${unidade} por ponto de Força`;
+}
 
 /** Janela para criar e editar as faixas de carga. */
 export class EditorFaixas extends ApplicationV2 {
@@ -31,6 +40,7 @@ export class EditorFaixas extends ApplicationV2 {
   async _renderHTML() {
     const metric = game.settings.get("dnd5e", "metricLengthUnits");
     const dist = metric ? "m" : "pés";
+    const fator = fatorPesoMundo();
     const cards = this.lista.map((f, i) => {
       const d = f.desvantagem ?? {};
       const grade = ABILIDADES.map((a) => `<tr><th>${ROTULO_HAB[a]}</th>
@@ -43,7 +53,8 @@ export class EditorFaixas extends ApplicationV2 {
           <label class="curto">Ativa <input type="checkbox" name="f${i}.ativa" ${f.ativa !== false ? "checked" : ""}></label>
         </div>
         <div class="linha">
-          <label>Acima de <input type="number" step="0.5" min="0" name="f${i}.multiplicador" value="${esc(f.multiplicador)}"> x Força</label>
+          <label>Acima de <input type="number" step="0.5" min="0" name="f${i}.multiplicador" value="${esc(f.multiplicador)}" data-multiplicador> x Força
+            <output>${conversaoPeso(f.multiplicador, fator)}</output></label>
           <label>Ícone <input type="text" name="f${i}.img" value="${esc(f.img)}"><button type="button" data-action="icone" data-index="${i}" title="Escolher"><i class="fas fa-file-image"></i></button></label>
         </div>
         <div class="linha">
@@ -63,7 +74,7 @@ export class EditorFaixas extends ApplicationV2 {
       </fieldset>`;
     }).join("");
     return `<div class="monolith-enc-body">
-      <p class="hint">A faixa aplicada é a de maior limite que o peso carregado ultrapassa. O limite é multiplicador x Força (x tamanho), na unidade escolhida nas configurações do módulo. Cada faixa vira um efeito ativo no personagem, atualizado sozinho quando o peso ou a Força mudam.</p>
+      <p class="hint">A faixa aplicada é a de maior limite que o peso carregado ultrapassa. Os multiplicadores são em libras por ponto de Força e são convertidos para quilos em mundos métricos. Se habilitado, o tamanho também ajusta o limite. Cada faixa vira um efeito ativo no personagem, atualizado sozinho quando o peso ou a Força mudam.</p>
       ${cards}
       <footer class="rodape">
         <button type="button" data-action="adicionar"><i class="fas fa-plus"></i> Nova faixa</button>
@@ -73,7 +84,15 @@ export class EditorFaixas extends ApplicationV2 {
     </div>`;
   }
 
-  _replaceHTML(result, content) { content.innerHTML = result; }
+  _replaceHTML(result, content) {
+    content.innerHTML = result;
+    for (const input of content.querySelectorAll("[data-multiplicador]")) {
+      const output = input.nextElementSibling;
+      input.addEventListener("input", () => {
+        output.textContent = conversaoPeso(input.value, fatorPesoMundo());
+      });
+    }
+  }
 
   /** Lê o formulário de volta para o rascunho (preserva edições antes de re-renderizar). */
   #ler() {
